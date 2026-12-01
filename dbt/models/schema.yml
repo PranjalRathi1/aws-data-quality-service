@@ -1,0 +1,47 @@
+version: 2
+
+# Descriptions and tests for our models. `dbt test` runs every test below.
+models:
+  - name: latest_runs
+    description: "The latest profiled run for each month"
+    columns:
+      - name: run_id
+        data_tests: [not_null, unique]
+
+  - name: dq_trend_per_month
+    description: "One row per month with size, rule failures, null rate and alert counts"
+    columns:
+      - name: period
+        data_tests: [not_null, unique]
+      - name: row_count
+        data_tests: [not_null]
+      - name: over_200_miles_rows
+        data_tests: [not_null]
+      - name: avg_null_rate
+        data_tests: [not_null]
+
+  - name: schema_change_log
+    description: "Every schema change (column added / removed / type changed) per month"
+    columns:
+      - name: change_id
+        data_tests: [not_null, unique]
+      - name: column_name
+        data_tests: [not_null]
+      - name: change_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["added", "removed", "type_changed"]
+      - name: severity
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["info", "warning", "critical"]
+
+  - name: athena_cost_per_run
+    description: "Athena bytes scanned and estimated cost per run"
+    columns:
+      - name: run_key
+        data_tests: [not_null, unique]
+      - name: estimated_cost_usd
+        data_tests: [not_null]

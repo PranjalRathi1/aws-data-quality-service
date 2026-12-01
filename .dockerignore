@@ -1,0 +1,4 @@
+# The Airflow image only needs requirements.txt. Ignoring everything else keeps the
+# build fast and makes sure secrets (.env, terraform state) never go into an image.
+*
+!requirements.txt

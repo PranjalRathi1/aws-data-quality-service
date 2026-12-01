@@ -1,0 +1,21 @@
+version: 2
+
+# The tables our Python pipeline writes (schema "public" in PostgreSQL)
+sources:
+  - name: dq
+    schema: public
+    tables:
+      - name: runs
+        columns:
+          - name: run_id
+            data_tests: [not_null, unique]
+      - name: column_profiles
+      - name: rule_results
+      - name: alerts
+        columns:
+          - name: severity
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: ["info", "warning", "critical"]
+      - name: athena_queries

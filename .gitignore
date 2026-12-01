@@ -1,0 +1,29 @@
+# Secrets and local settings
+.env
+terraform.tfvars
+
+# Terraform state and plugins (state can contain account details)
+*.tfstate*
+.terraform/
+*.tfplan
+
+# Python
+venv/
+__pycache__/
+.pytest_cache/
+
+# Local data and logs
+data/
+*.log
+logs/
+airflow/logs/
+
+# dbt build output
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
+
+# Personal learning notes (not part of the project)
+BUILD_LOG.md
+STUDY_GUIDE.md

@@ -1,0 +1,15 @@
+# dbt project: turns the raw run-history tables into small reporting views.
+name: dq_reporting
+version: "1.0.0"
+profile: dq_reporting
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target"]
+
+models:
+  dq_reporting:
+    +materialized: view   # views are always up to date and cost nothing to store
+
+flags:
+  send_anonymous_usage_stats: false   # do not send usage data to dbt Labs

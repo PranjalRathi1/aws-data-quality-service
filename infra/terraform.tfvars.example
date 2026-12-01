@@ -1,0 +1,3 @@
+# Copy this file to terraform.tfvars and put your real email.
+# terraform.tfvars is in .gitignore.
+budget_email = "you@example.com"
